@@ -54,56 +54,6 @@ export const PRODUCTS: ProductItem[] = [
     ],
   },
   {
-    slug: 'smart-file-backup',
-    name: 'Smart File Backup',
-    badge: 'Backup',
-    accentColor: 'blue',
-    shortDescription: 'Protect and organize your files.',
-    fullDescription:
-      'A practical smart file backup and management system designed around file chunking, integrity verification, distributed-worker simulation, and reliable file storage and recovery.',
-    status: 'coming-soon',
-    platform: 'Web / Cloud',
-    version: 'In Development',
-    iconType: 'cloud',
-    downloadUrl: null,
-    techStack: ['Python / FastAPI', 'Chunked Hashing & Verification', 'Distributed Worker Simulation'],
-    features: [
-      'Automated file chunking for large uploads and resilient transfers',
-      'Cryptographic integrity verification to prevent silent data corruption',
-      'Distributed-worker simulation for parallel backup processing',
-      'Clean file recovery and organized snapshot management',
-    ],
-    highlights: [
-      { title: 'Chunked Storage', detail: 'Splits large files into verifiable blocks.' },
-      { title: 'Integrity Checks', detail: 'Validates checksums before and after recovery.' },
-      { title: 'Worker Simulation', detail: 'Models resilient multi-node storage workflows.' },
-    ],
-  },
-  {
-    slug: 'developer-tools',
-    name: 'Developer Tools',
-    badge: 'Developer Tools',
-    accentColor: 'purple',
-    shortDescription: 'Practical utilities for builders.',
-    fullDescription:
-      'A growing suite of lightweight, browser-based developer utilities built to save time on everyday engineering tasks—from JSON formatting and API debugging to quick code helpers.',
-    status: 'coming-soon',
-    platform: 'Web Utilities',
-    version: 'In Development',
-    iconType: 'code',
-    downloadUrl: null,
-    techStack: ['TypeScript', 'React', 'Browser-First Utilities'],
-    features: [
-      'Fast, zero-signup web utilities for daily development workflows',
-      'Clean UI built for beginners and experienced engineers alike',
-      'Modular tools added incrementally as each utility is released',
-    ],
-    highlights: [
-      { title: 'Zero Friction', detail: 'Open in your browser and get work done immediately.' },
-      { title: 'Beginner Friendly', detail: 'Clear examples and readable outputs.' },
-    ],
-  },
-  {
     slug: 'upcoming-tools',
     name: 'More Tools Coming Soon',
     badge: 'Soon',
@@ -127,3 +77,4 @@ export const PRODUCTS: ProductItem[] = [
     ],
   },
 ];
+

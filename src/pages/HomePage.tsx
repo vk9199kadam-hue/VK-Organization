@@ -83,7 +83,7 @@ export const HomePage: React.FC = () => {
           </p>
         </div>
 
-        <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto mt-9 grid max-w-3xl gap-6 sm:grid-cols-2">
           {PRODUCTS.map((product) => (
             <ProductCard key={product.slug} product={product} />
           ))}
@@ -175,3 +175,4 @@ export const HomePage: React.FC = () => {
     </div>
   );
 };
+

@@ -10,6 +10,8 @@ import { LearningPage } from './pages/LearningPage';
 import { AboutPage } from './pages/AboutPage';
 import { FounderPage } from './pages/FounderPage';
 import { ContactPage } from './pages/ContactPage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { TermsPage } from './pages/TermsPage';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -35,6 +37,8 @@ export function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/founder" element={<FounderPage />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
           </Routes>
         </main>
         <Footer />
@@ -44,3 +48,4 @@ export function App() {
 }
 
 export default App;
+

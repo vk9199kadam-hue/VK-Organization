@@ -192,7 +192,7 @@ export function AdminPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error(data.detail || 'Invalid email or password');
+        throw new Error(data.detail || `Login failed (${res.status})`);
       }
       const nextToken: string = data.token;
       const nextEmail: string = data.user?.email || loginEmail.trim();
@@ -655,3 +655,4 @@ export function AdminPage() {
     </div>
   );
 }
+

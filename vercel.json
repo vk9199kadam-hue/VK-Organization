@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/api/v1/(.*)", "destination": "http://130.210.123.13/api/v1/$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
+

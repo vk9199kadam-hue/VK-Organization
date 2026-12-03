@@ -33,6 +33,7 @@ export const Footer: React.FC = () => {
             <Link to="/contact" className="hover:text-[#FFE500]">Contact</Link>
             <Link to="/privacy" className="hover:text-[#FFE500]">Privacy</Link>
             <Link to="/terms" className="hover:text-[#FFE500]">Terms</Link>
+            <Link to="/admin" className="hover:text-[#FFE500]">Admin</Link>
           </div>
 
           <div className="flex items-center gap-2.5">

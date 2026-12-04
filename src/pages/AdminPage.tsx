@@ -6,6 +6,7 @@ import {
   HardDrive,
   KeyRound,
   LogOut,
+  Megaphone,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -62,7 +63,17 @@ interface ActivityEvent {
   created_at: string | null;
 }
 
-type TabKey = 'overview' | 'users' | 'activity';
+interface AppUpdateItem {
+  id: string;
+  title: string;
+  message: string;
+  version_tag: string | null;
+  update_url: string | null;
+  is_active: boolean;
+  created_at: string | null;
+}
+
+type TabKey = 'overview' | 'users' | 'activity' | 'updates';
 
 const TOKEN_KEY = 'vk_admin_token';
 const EMAIL_KEY = 'vk_admin_email';
@@ -83,6 +94,11 @@ export function AdminPage() {
   const [users, setUsers] = useState<AdminUser[]>([]);
   const [userSearch, setUserSearch] = useState('');
   const [events, setEvents] = useState<ActivityEvent[]>([]);
+  const [updates, setUpdates] = useState<AppUpdateItem[]>([]);
+  const [updTitle, setUpdTitle] = useState('');
+  const [updMessage, setUpdMessage] = useState('');
+  const [updVersion, setUpdVersion] = useState('');
+  const [updUrl, setUpdUrl] = useState('');
   const [loading, setLoading] = useState(false);
   const [bannerError, setBannerError] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
@@ -173,12 +189,60 @@ export function AdminPage() {
     }
   }, [token, authFetch]);
 
+  const loadUpdates = useCallback(async () => {
+    if (!token) return;
+    setLoading(true);
+    setBannerError('');
+    try {
+      const data = await authFetch('/api/v1/admin/updates');
+      setUpdates(data.updates || []);
+    } catch (err) {
+      setBannerError(err instanceof Error ? err.message : 'Failed to load app updates');
+    } finally {
+      setLoading(false);
+    }
+  }, [token, authFetch]);
+
   useEffect(() => {
     if (!token) return;
     if (activeTab === 'overview') loadOverview();
     if (activeTab === 'users') loadUsers(userSearch);
     if (activeTab === 'activity') loadActivity();
-  }, [token, activeTab, loadOverview, loadUsers, loadActivity, userSearch]);
+    if (activeTab === 'updates') loadUpdates();
+  }, [token, activeTab, loadOverview, loadUsers, loadActivity, loadUpdates, userSearch]);
+
+  const handlePublishUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBannerError('');
+    try {
+      await authFetch('/api/v1/admin/updates', {
+        method: 'POST',
+        body: JSON.stringify({
+          title: updTitle,
+          message: updMessage,
+          version_tag: updVersion || null,
+          update_url: updUrl || null,
+        }),
+      });
+      setUpdTitle('');
+      setUpdMessage('');
+      setUpdVersion('');
+      setUpdUrl('');
+      loadUpdates();
+    } catch (err) {
+      setBannerError(err instanceof Error ? err.message : 'Failed to publish update');
+    }
+  };
+
+  const handleDeleteUpdate = async (id: string) => {
+    setBannerError('');
+    try {
+      await authFetch(`/api/v1/admin/updates/${id}`, { method: 'DELETE' });
+      setUpdates((prev) => prev.filter((u) => u.id !== id));
+    } catch (err) {
+      setBannerError(err instanceof Error ? err.message : 'Failed to delete update');
+    }
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -361,6 +425,7 @@ export function AdminPage() {
               { id: 'overview', label: 'Overview & Infra', icon: Cpu },
               { id: 'users', label: 'Users & Credits', icon: Users },
               { id: 'activity', label: 'Activity Feed', icon: Activity },
+              { id: 'updates', label: 'App Updates & News', icon: Megaphone },
             ] as const
           ).map((tab) => {
             const Icon = tab.icon;
@@ -648,6 +713,86 @@ export function AdminPage() {
               {events.length === 0 && !loading && (
                 <div className="py-8 text-center text-sm text-[#6B7280]">No activity recorded yet.</div>
               )}
+            </div>
+          </div>
+        )}
+
+        {/* TAB 4: APP UPDATES & NEWS */}
+        {activeTab === 'updates' && (
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#171923]">Publish Home Screen Update / News</h2>
+              <form onSubmit={handlePublishUpdate} className="space-y-3">
+                <input
+                  type="text"
+                  required
+                  value={updTitle}
+                  onChange={(e) => setUpdTitle(e.target.value)}
+                  placeholder="Title (e.g. AVer v1.1 Coming Soon)"
+                  className="w-full rounded-xl border border-[#E5E7EB] px-4 py-2.5 text-sm"
+                />
+                <textarea
+                  required
+                  rows={3}
+                  value={updMessage}
+                  onChange={(e) => setUpdMessage(e.target.value)}
+                  placeholder="News or update details shown on AVer Home screen..."
+                  className="w-full rounded-xl border border-[#E5E7EB] px-4 py-2.5 text-sm"
+                />
+                <div className="grid grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    value={updVersion}
+                    onChange={(e) => setUpdVersion(e.target.value)}
+                    placeholder="Version (e.g. v1.1.0)"
+                    className="w-full rounded-xl border border-[#E5E7EB] px-4 py-2.5 text-sm"
+                  />
+                  <input
+                    type="url"
+                    value={updUrl}
+                    onChange={(e) => setUpdUrl(e.target.value)}
+                    placeholder="Update URL (optional)"
+                    className="w-full rounded-xl border border-[#E5E7EB] px-4 py-2.5 text-sm"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="rounded-full bg-[#FFE500] hover:bg-[#f2da00] text-[#171923] font-semibold px-6 py-2.5 text-sm transition"
+                >
+                  Publish to AVer Home
+                </button>
+              </form>
+            </div>
+
+            <div className="bg-white rounded-3xl border border-[#E5E7EB] p-6 space-y-4">
+              <h2 className="text-lg font-bold text-[#171923]">Active Announcements ({updates.length})</h2>
+              <div className="divide-y divide-[#F3F4F6]">
+                {updates.map((u) => (
+                  <div key={u.id} className="py-3 flex items-start justify-between gap-3">
+                    <div>
+                      <div className="flex items-center gap-2">
+                        <span className="font-semibold text-sm text-[#171923]">{u.title}</span>
+                        {u.version_tag && (
+                          <span className="rounded-full bg-[#FFF9D6] px-2.5 py-0.5 text-xs font-semibold text-[#171923]">
+                            {u.version_tag}
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-[#4B5563] mt-1">{u.message}</p>
+                    </div>
+                    <button
+                      onClick={() => handleDeleteUpdate(u.id)}
+                      className="p-1.5 rounded-full text-[#9CA3AF] hover:text-red-600 hover:bg-red-50"
+                      title="Delete update"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+                {updates.length === 0 && !loading && (
+                  <div className="py-6 text-center text-sm text-[#6B7280]">No updates published yet.</div>
+                )}
+              </div>
             </div>
           </div>
         )}

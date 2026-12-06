@@ -34,11 +34,11 @@ export const PRODUCTS: ProductItem[] = [
       'ClipSnap AI is an AI-powered viral short video generator for Android. Paste any YouTube link to automatically detect the best viral moments, generate captions and Social Media Kits with Gemini AI, and export crisp 9:16 vertical Shorts directly on your device.',
     status: 'live',
     platform: 'Android (APK)',
-    version: '1.0.0',
+    version: '1.0.2',
     iconImage: '/clipsnap-icon.png',
     iconType: 'clapper',
-    downloadUrl: null, // Paste final GitHub Release or EAS .apk URL here when ready
-    downloadLabel: 'Download Android APK',
+    downloadUrl: 'https://github.com/vk9199kadam-hue/ai.pro/releases/download/v1.0.2/app-release.apk',
+    downloadLabel: 'Download Android APK (v1.0.2)',
     techStack: ['React Native (Expo)', 'Kotlin + AndroidX Media3 GPU', 'FastAPI + Gemini AI', 'On-Device yt-dlp'],
     features: [
       'AI Viral Moment Detection with Virality Score (0–100) & Hook Analysis',
